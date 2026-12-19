@@ -6,8 +6,7 @@ public final class ProfilePolicy {
 
     public static final String INSTITUTIONAL_DOMAIN = "@elpoli.edu.co";
 
-    private ProfilePolicy() {
-    }
+    private ProfilePolicy() {}
 
     public static String emailError(String email) {
         String normalized = normalizeEmail(email);

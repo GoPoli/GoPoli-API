@@ -1,10 +1,10 @@
 package com.gopoli.api.controller;
 
-import java.util.function.Supplier;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+
+import java.util.function.Supplier;
 
 final class ApiResponses {
 
@@ -12,8 +12,7 @@ final class ApiResponses {
 
     static final String INVALID_TOKEN = "Token inválido o ausente";
 
-    private ApiResponses() {
-    }
+    private ApiResponses() {}
 
     static ResponseEntity<Object> unauthorized() {
         return status(401, INVALID_TOKEN);

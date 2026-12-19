@@ -1,10 +1,10 @@
 package com.gopoli.api;
 
-import java.time.ZoneId;
-import java.util.TimeZone;
-
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.time.ZoneId;
+import java.util.TimeZone;
 
 @SpringBootApplication
 public class GoPoliApplication {
@@ -18,6 +18,7 @@ public class GoPoliApplication {
     }
 
     static ZoneId applicationZone(String configured) {
-        return ZoneId.of(configured == null || configured.isBlank() ? DEFAULT_TIMEZONE : configured.trim());
+        return ZoneId.of(
+                configured == null || configured.isBlank() ? DEFAULT_TIMEZONE : configured.trim());
     }
 }

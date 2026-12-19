@@ -1,16 +1,15 @@
 package com.gopoli.api.dto;
 
+import com.gopoli.api.model.GoPoliConstants;
+import com.gopoli.api.model.Trip;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-import com.gopoli.api.model.GoPoliConstants;
-import com.gopoli.api.model.Trip;
-
 public final class TripDtos {
 
-    private TripDtos() {
-    }
+    private TripDtos() {}
 
     public record CreateTrip(
             LocalDate departureDate,
@@ -19,8 +18,7 @@ public final class TripDtos {
             Integer arrivalLocationId,
             LocalTime departureTime,
             Integer tripTypeId,
-            Integer capacity) {
-    }
+            Integer capacity) {}
 
     public record TripResponse(
             Integer id,
@@ -58,8 +56,7 @@ public final class TripDtos {
             String groupRole,
             String participationRole,
             String participationRoleLabel,
-            String userName) {
-    }
+            String userName) {}
 
     public record HistoryItem(
             Integer tripId,
@@ -75,8 +72,7 @@ public final class TripDtos {
             String arrivalLocationName,
             String myParticipationRole,
             String myParticipationRoleLabel,
-            List<MemberResponse> participants) {
-    }
+            List<MemberResponse> participants) {}
 
     public static String tripTypeKey(Integer tripTypeId) {
         return GoPoliConstants.isDriverTrip(tripTypeId) ? "driver_group" : "passenger_group";
@@ -87,6 +83,8 @@ public final class TripDtos {
     }
 
     public static String participationLabel(String participationRole) {
-        return GoPoliConstants.PARTICIPATION_DRIVER.equals(participationRole) ? "Conductor" : "Pasajero";
+        return GoPoliConstants.PARTICIPATION_DRIVER.equals(participationRole)
+                ? "Conductor"
+                : "Pasajero";
     }
 }

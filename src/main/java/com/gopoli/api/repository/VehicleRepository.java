@@ -1,10 +1,10 @@
 package com.gopoli.api.repository;
 
-import java.util.Optional;
+import com.gopoli.api.model.Vehicle;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.gopoli.api.model.Vehicle;
+import java.util.Optional;
 
 public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
 

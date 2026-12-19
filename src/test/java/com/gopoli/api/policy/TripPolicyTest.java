@@ -5,40 +5,54 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.Test;
-
 import com.gopoli.api.model.GoPoliConstants;
+
+import org.junit.jupiter.api.Test;
 
 class TripPolicyTest {
 
     @Test
     void allowsStartingOnlyFromPlanning() {
-        assertNull(TripPolicy.transitionError(
-                GoPoliConstants.TRIP_STATUS_ACTIVE, GoPoliConstants.TRIP_STATUS_IN_PROGRESS));
-        assertEquals("El viaje solo puede iniciarse desde planificación", TripPolicy.transitionError(
-                GoPoliConstants.TRIP_STATUS_IN_PROGRESS, GoPoliConstants.TRIP_STATUS_IN_PROGRESS));
+        assertNull(
+                TripPolicy.transitionError(
+                        GoPoliConstants.TRIP_STATUS_ACTIVE,
+                        GoPoliConstants.TRIP_STATUS_IN_PROGRESS));
+        assertEquals(
+                "El viaje solo puede iniciarse desde planificación",
+                TripPolicy.transitionError(
+                        GoPoliConstants.TRIP_STATUS_IN_PROGRESS,
+                        GoPoliConstants.TRIP_STATUS_IN_PROGRESS));
     }
 
     @Test
     void allowsFinishingOnlyTripsInProgress() {
-        assertNull(TripPolicy.transitionError(
-                GoPoliConstants.TRIP_STATUS_IN_PROGRESS, GoPoliConstants.TRIP_STATUS_FINISHED));
-        assertEquals("Solo un viaje en curso puede finalizarse", TripPolicy.transitionError(
-                GoPoliConstants.TRIP_STATUS_ACTIVE, GoPoliConstants.TRIP_STATUS_FINISHED));
+        assertNull(
+                TripPolicy.transitionError(
+                        GoPoliConstants.TRIP_STATUS_IN_PROGRESS,
+                        GoPoliConstants.TRIP_STATUS_FINISHED));
+        assertEquals(
+                "Solo un viaje en curso puede finalizarse",
+                TripPolicy.transitionError(
+                        GoPoliConstants.TRIP_STATUS_ACTIVE, GoPoliConstants.TRIP_STATUS_FINISHED));
     }
 
     @Test
     void allowsCancellingOnlyWhilePlanning() {
-        assertNull(TripPolicy.transitionError(
-                GoPoliConstants.TRIP_STATUS_ACTIVE, GoPoliConstants.TRIP_STATUS_CANCELLED));
-        assertEquals("Solo un viaje en planificación puede cancelarse", TripPolicy.transitionError(
-                GoPoliConstants.TRIP_STATUS_IN_PROGRESS, GoPoliConstants.TRIP_STATUS_CANCELLED));
+        assertNull(
+                TripPolicy.transitionError(
+                        GoPoliConstants.TRIP_STATUS_ACTIVE, GoPoliConstants.TRIP_STATUS_CANCELLED));
+        assertEquals(
+                "Solo un viaje en planificación puede cancelarse",
+                TripPolicy.transitionError(
+                        GoPoliConstants.TRIP_STATUS_IN_PROGRESS,
+                        GoPoliConstants.TRIP_STATUS_CANCELLED));
     }
 
     @Test
     void validatesLocationsAndCapacity() {
         assertEquals("Salida y llegada deben ser distintas", TripPolicy.creationError(4, 4, 3));
-        assertEquals("La capacidad debe ser entre 2 y 4 personas", TripPolicy.creationError(4, 5, 1));
+        assertEquals(
+                "La capacidad debe ser entre 2 y 4 personas", TripPolicy.creationError(4, 5, 1));
         assertNull(TripPolicy.creationError(4, 5, 4));
     }
 
@@ -54,7 +68,8 @@ class TripPolicyTest {
     void limitsDescriptionLength() {
         assertNull(TripPolicy.descriptionError(null));
         assertNull(TripPolicy.descriptionError("a".repeat(500)));
-        assertEquals("La descripción no puede superar los 500 caracteres",
+        assertEquals(
+                "La descripción no puede superar los 500 caracteres",
                 TripPolicy.descriptionError("a".repeat(501)));
     }
 

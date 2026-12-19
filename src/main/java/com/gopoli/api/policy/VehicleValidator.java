@@ -12,10 +12,10 @@ public final class VehicleValidator {
     private static final Pattern COLOR = Pattern.compile("^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,}$");
     private static final Pattern PLATE = Pattern.compile("^[A-Za-z0-9]{5,8}$");
 
-    private VehicleValidator() {
-    }
+    private VehicleValidator() {}
 
-    public static Map<String, String> validate(String brand, String model, String color, String plate) {
+    public static Map<String, String> validate(
+            String brand, String model, String color, String plate) {
         Map<String, String> errors = new LinkedHashMap<>();
 
         if (!BRAND.matcher(trim(brand)).matches()) {

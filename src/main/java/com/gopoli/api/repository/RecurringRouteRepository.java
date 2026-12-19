@@ -1,10 +1,10 @@
 package com.gopoli.api.repository;
 
-import java.util.List;
+import com.gopoli.api.model.RecurringRoute;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.gopoli.api.model.RecurringRoute;
+import java.util.List;
 
 public interface RecurringRouteRepository extends JpaRepository<RecurringRoute, Integer> {
 

@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.Map;
-
 import org.junit.jupiter.api.Test;
+
+import java.util.Map;
 
 class VehicleValidatorTest {
 
@@ -24,14 +24,18 @@ class VehicleValidatorTest {
 
     @Test
     void validate_rejectsBrandWithDigits() {
-        assertTrue(VehicleValidator.validate("Toyota2", "Corolla", "Rojo", "ABC123").containsKey("brand"));
+        assertTrue(
+                VehicleValidator.validate("Toyota2", "Corolla", "Rojo", "ABC123")
+                        .containsKey("brand"));
     }
 
     @Test
     void validate_rejectsInvalidModel() {
         Map<String, String> errors = VehicleValidator.validate("Toyota", "X", "Rojo", "ABC123");
 
-        assertEquals("Modelo inválido (mín. 2 caracteres, letras, números y espacios)", errors.get("model"));
+        assertEquals(
+                "Modelo inválido (mín. 2 caracteres, letras, números y espacios)",
+                errors.get("model"));
     }
 
     @Test
@@ -53,17 +57,21 @@ class VehicleValidatorTest {
         Map<String, String> errors = VehicleValidator.validate(null, null, null, null);
 
         assertEquals(4, errors.size());
-        assertTrue(errors.keySet().containsAll(java.util.List.of("brand", "model", "color", "plate")));
+        assertTrue(
+                errors.keySet().containsAll(java.util.List.of("brand", "model", "color", "plate")));
     }
 
     @Test
     void validate_trimsWhitespaceBeforeChecking() {
-        assertTrue(VehicleValidator.validate("  Toyota  ", "  Corolla  ", "  Rojo  ", "  abc123  ").isEmpty());
+        assertTrue(
+                VehicleValidator.validate("  Toyota  ", "  Corolla  ", "  Rojo  ", "  abc123  ")
+                        .isEmpty());
     }
 
     @Test
     void validate_acceptsAccentedLetters() {
-        Map<String, String> errors = VehicleValidator.validate("Nissan", "Versión", "Azúl", "XYZ987");
+        Map<String, String> errors =
+                VehicleValidator.validate("Nissan", "Versión", "Azúl", "XYZ987");
 
         assertFalse(errors.containsKey("brand"));
         assertFalse(errors.containsKey("model"));

@@ -21,6 +21,8 @@ public class PasswordService {
 
     public boolean isHashed(String stored) {
         return stored != null
-                && (stored.startsWith("$2a$") || stored.startsWith("$2b$") || stored.startsWith("$2y$"));
+                && (stored.startsWith("$2a$")
+                        || stored.startsWith("$2b$")
+                        || stored.startsWith("$2y$"));
     }
 }

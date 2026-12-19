@@ -4,11 +4,9 @@ import java.time.LocalDateTime;
 
 public final class MessageDtos {
 
-    private MessageDtos() {
-    }
+    private MessageDtos() {}
 
-    public record SendMessage(String content) {
-    }
+    public record SendMessage(String content) {}
 
     public record MessageResponse(
             Integer id,
@@ -16,6 +14,5 @@ public final class MessageDtos {
             Integer userId,
             String content,
             LocalDateTime sentAt,
-            String userName) {
-    }
+            String userName) {}
 }

@@ -1,11 +1,11 @@
 package com.gopoli.api.repository;
 
-import java.util.Collection;
-import java.util.List;
+import com.gopoli.api.model.Trip;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.gopoli.api.model.Trip;
+import java.util.Collection;
+import java.util.List;
 
 public interface TripRepository extends JpaRepository<Trip, Integer> {
 

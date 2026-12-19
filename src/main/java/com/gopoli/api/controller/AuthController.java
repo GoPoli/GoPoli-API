@@ -1,12 +1,5 @@
 package com.gopoli.api.controller;
 
-import java.nio.charset.StandardCharsets;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.gopoli.api.dto.AuthDtos;
 import com.gopoli.api.dto.UserDto;
 import com.gopoli.api.model.GoPoliConstants;
@@ -17,6 +10,13 @@ import com.gopoli.api.repository.ProgramRepository;
 import com.gopoli.api.repository.UserRepository;
 import com.gopoli.api.security.JwtService;
 import com.gopoli.api.security.PasswordService;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.nio.charset.StandardCharsets;
 
 @RestController
 public class AuthController {
@@ -58,7 +58,10 @@ public class AuthController {
         if (nameError != null) {
             return ApiResponses.status(400, nameError);
         }
-        String phone = request.phone() == null || request.phone().isBlank() ? null : request.phone().trim();
+        String phone =
+                request.phone() == null || request.phone().isBlank()
+                        ? null
+                        : request.phone().trim();
         String phoneError = phone == null ? null : ProfilePolicy.phoneError(phone);
         if (phoneError != null) {
             return ApiResponses.status(400, phoneError);

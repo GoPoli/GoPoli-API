@@ -8,8 +8,7 @@ public final class TripPolicy {
     public static final int MAX_CAPACITY = 4;
     public static final int MAX_DESCRIPTION_LENGTH = 500;
 
-    private TripPolicy() {
-    }
+    private TripPolicy() {}
 
     public static String transitionError(Integer currentStatus, Integer targetStatus) {
         if (targetStatus == GoPoliConstants.TRIP_STATUS_IN_PROGRESS
@@ -28,9 +27,7 @@ public final class TripPolicy {
     }
 
     public static String creationError(
-            Integer departureLocationId,
-            Integer arrivalLocationId,
-            Integer capacity) {
+            Integer departureLocationId, Integer arrivalLocationId, Integer capacity) {
         if (departureLocationId == null) {
             return "El lugar de salida es obligatorio";
         }

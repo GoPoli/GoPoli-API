@@ -4,8 +4,7 @@ import java.time.LocalTime;
 
 public final class RecurringRouteDtos {
 
-    private RecurringRouteDtos() {
-    }
+    private RecurringRouteDtos() {}
 
     public record RouteRequest(
             Integer departureLocationId,
@@ -14,8 +13,7 @@ public final class RecurringRouteDtos {
             LocalTime departureTime,
             Integer capacity,
             Integer tripTypeId,
-            String description) {
-    }
+            String description) {}
 
     public record RouteResponse(
             Integer id,
@@ -28,6 +26,5 @@ public final class RecurringRouteDtos {
             Integer tripTypeId,
             String description,
             String departureLocationName,
-            String arrivalLocationName) {
-    }
+            String arrivalLocationName) {}
 }

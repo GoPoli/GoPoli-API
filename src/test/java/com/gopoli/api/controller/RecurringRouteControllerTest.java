@@ -9,7 +9,9 @@ class RecurringRouteControllerTest {
 
     @Test
     void normalizeWeekdays_sortsDeduplicatesAndDropsInvalidDays() {
-        assertEquals("1,3,5", RecurringRouteController.normalizeWeekdays(" 5, 1 ,3,3, 9, x, 999999999999"));
+        assertEquals(
+                "1,3,5",
+                RecurringRouteController.normalizeWeekdays(" 5, 1 ,3,3, 9, x, 999999999999"));
     }
 
     @Test

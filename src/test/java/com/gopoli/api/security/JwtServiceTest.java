@@ -22,8 +22,10 @@ class JwtServiceTest {
 
     @Test
     void constructor_rejectsShortSecret() {
-        IllegalStateException error = assertThrows(IllegalStateException.class,
-                () -> new JwtService("too-short", EXPIRATION_HOURS));
+        IllegalStateException error =
+                assertThrows(
+                        IllegalStateException.class,
+                        () -> new JwtService("too-short", EXPIRATION_HOURS));
         assertEquals("GOPOLI_JWT_SECRET debe tener al menos 32 caracteres", error.getMessage());
     }
 

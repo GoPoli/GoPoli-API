@@ -2,8 +2,7 @@ package com.gopoli.api.model;
 
 public final class GoPoliConstants {
 
-    private GoPoliConstants() {
-    }
+    private GoPoliConstants() {}
 
     public static final int USER_TYPE_PASSENGER = 1;
     public static final int USER_TYPE_DRIVER = 2;

@@ -1,10 +1,10 @@
 package com.gopoli.api.repository;
 
-import java.util.List;
+import com.gopoli.api.model.Message;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.gopoli.api.model.Message;
+import java.util.List;
 
 public interface MessageRepository extends JpaRepository<Message, Integer> {
 
